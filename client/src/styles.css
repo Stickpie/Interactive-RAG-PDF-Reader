@@ -1434,3 +1434,21 @@
         padding: 12px;
       }
     }
+
+    /* #root sits between body and the mobile column, so the shell never
+       receives a bounded height and the document scrollbar cannot move. */
+    @media
+      (max-width: 768px),
+      (max-device-width: 768px),
+      ((hover: none) and (pointer: coarse) and (max-device-width: 1024px)),
+      (display-mode: standalone)
+    {
+      #root {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        width: 100%;
+        min-height: 0;
+        overflow: hidden;
+      }
+    }
