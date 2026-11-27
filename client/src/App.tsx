@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { IconButton } from "./components/Button";
 import { InquireDialog } from "./components/InquireDialog";
+import { InquirePanel } from "./components/InquirePanel";
 import { PdfViewer } from "./components/PdfViewer";
 import { Sidebar } from "./components/Sidebar";
 import { Toolbar } from "./components/Toolbar";
@@ -24,8 +26,16 @@ export function App() {
   }, [kind, reader.closeSidebar]);
 
   useEffect(() => {
+    if (kind === "desktop") reader.suppressInquireDialog();
+  }, [kind, reader.suppressInquireDialog]);
+
+  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      if (kind === "desktop") {
+        if (!reader.inquireState.panelCollapsed) reader.collapseInquirePanel();
+        return;
+      }
       if (reader.inquireState.open) {
         reader.closeInquire();
       } else if (deviceKind() === "mobile" && reader.sidebarOpen) {
@@ -34,33 +44,39 @@ export function App() {
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [reader.inquireState.open, reader.sidebarOpen, reader.closeInquire, reader.closeSidebar]);
+  }, [
+    kind,
+    reader.inquireState.open,
+    reader.inquireState.panelCollapsed,
+    reader.sidebarOpen,
+    reader.closeInquire,
+    reader.closeSidebar,
+    reader.collapseInquirePanel,
+  ]);
 
   const openFilePicker = () => fileInputRef.current?.click();
 
   return (
     <>
       <header className="mobile-header">
-        <button
-          type="button"
+        <IconButton
           id="sidebarToggle"
           className="sidebar-toggle"
-          aria-label="Open library"
+          label="Open library"
           aria-expanded={reader.sidebarOpen}
           onClick={reader.toggleSidebar}
         >
           <span className="hamburger" aria-hidden="true" />
-        </button>
+        </IconButton>
         <span className="mobile-title">PDF Simplifier</span>
-        <button
-          type="button"
+        <IconButton
           id="mobileNewDocBtn"
           className="mobile-new-doc-btn"
-          aria-label="Upload new document"
+          label="Upload new document"
           onClick={openFilePicker}
         >
           +
-        </button>
+        </IconButton>
       </header>
 
       <div
@@ -121,16 +137,30 @@ export function App() {
           />
           <p className="mobile-hint">Tap text to ask AI query…</p>
         </div>
+
+        {kind === "desktop" && (
+          <InquirePanel
+            inquire={reader.inquireState}
+            onQuestionChange={reader.setQuestion}
+            onSubmit={() => {
+              void reader.submitInquire();
+            }}
+            onToggleCollapsed={reader.toggleInquirePanel}
+            onHighlight={reader.openInquire}
+          />
+        )}
       </div>
 
-      <InquireDialog
-        inquire={reader.inquireState}
-        onQuestionChange={reader.setQuestion}
-        onClose={reader.closeInquire}
-        onSubmit={() => {
-          void reader.submitInquire();
-        }}
-      />
+      {kind !== "desktop" && (
+        <InquireDialog
+          inquire={reader.inquireState}
+          onQuestionChange={reader.setQuestion}
+          onClose={reader.closeInquire}
+          onSubmit={() => {
+            void reader.submitInquire();
+          }}
+        />
+      )}
     </>
   );
 }

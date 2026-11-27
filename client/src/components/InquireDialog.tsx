@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { InquireState } from "../hooks/useReader";
+import { Button } from "./Button";
 
 type InquireDialogProps = {
   inquire: InquireState;
@@ -50,12 +51,12 @@ export function InquireDialog({ inquire, onQuestionChange, onClose, onSubmit }: 
           value={inquire.answer}
         />
         <div className="inquire-actions">
-          <button type="button" id="inquireCancel" onClick={onClose}>
+          <Button id="inquireCancel" onClick={onClose}>
             Cancel
-          </button>
-          <button type="button" id="inquireSubmit" disabled={inquire.submitting} onClick={onSubmit}>
+          </Button>
+          <Button id="inquireSubmit" disabled={inquire.submitting} onClick={onSubmit}>
             Ask
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import type { RefObject } from "react";
 import type { PdfView } from "../types";
+import { Button, IconButton } from "./Button";
 
 type ToolbarProps = {
   fileInputRef: RefObject<HTMLInputElement | null>;
@@ -44,15 +45,13 @@ export function Toolbar({
         <label htmlFor="pdfInput" className="file-choose-btn">
           Choose File
         </label>
-        <button type="button" id="simplifyBtn" disabled={simplifying} onClick={onSimplify}>
+        <Button id="simplifyBtn" disabled={simplifying} onClick={onSimplify}>
           <span className="btn-label-full">{simplifying ? "Simplifying…" : "Simplify PDF"}</span>
           <span className="btn-label-short">{simplifying ? "Simplifying…" : "Simplify"}</span>
-        </button>
-        <button
-          type="button"
+        </Button>
+        <IconButton
           className="download-pdf-btn"
-          aria-label={currentView === "simplified" ? "Download simplified PDF" : "Download original PDF"}
-          title={currentView === "simplified" ? "Download simplified PDF" : "Download original PDF"}
+          label={currentView === "simplified" ? "Download simplified PDF" : "Download original PDF"}
           disabled={!canDownload}
           onClick={onDownload}
         >
@@ -66,26 +65,24 @@ export function Toolbar({
               strokeLinejoin="round"
             />
           </svg>
-        </button>
+        </IconButton>
       </div>
       <nav className="view-segment" aria-label="PDF view mode">
-        <button
-          type="button"
+        <Button
           id="showOriginalBtn"
           className={currentView === "original" ? "active" : undefined}
           onClick={onShowOriginal}
         >
           Original
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
           id="showSimplifiedBtn"
           className={currentView === "simplified" ? "active" : undefined}
           disabled={!simplifiedReady}
           onClick={onShowSimplified}
         >
           Simplified
-        </button>
+        </Button>
       </nav>
     </div>
   );
