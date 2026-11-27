@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { InquireState } from "../hooks/useReader";
+import { Button, IconButton } from "./Button";
 
 type InquirePanelProps = {
   inquire: InquireState;
@@ -33,14 +34,13 @@ function HighlightAttachment({ text }: { text: string }) {
     <p className={`inquire-attachment${open ? " is-open" : ""}`}>
       <span>{open || !truncated ? text.trim() : `${preview}....`}</span>
       {truncated ? (
-        <button
-          type="button"
+        <Button
           className="inquire-attachment-toggle"
           aria-expanded={open}
           onClick={() => setOpen((current) => !current)}
         >
           {open ? "Hide" : "Show More"}
-        </button>
+        </Button>
       ) : null}
     </p>
   );
@@ -109,8 +109,7 @@ export function InquirePanel({
     <aside className={`inquire-side${collapsed ? " collapsed" : ""}`} aria-label="Inquire">
       <div className="inquire-side-head">
         {collapsed ? (
-          <button
-            type="button"
+          <Button
             className="inquire-collapse"
             aria-expanded={false}
             aria-label="Expand inquire panel"
@@ -120,19 +119,18 @@ export function InquirePanel({
               ‹
             </span>
             <span className="inquire-collapse-label">Inquire</span>
-          </button>
+          </Button>
         ) : (
           <>
             <h2 id="inquireSideTitle">Inquire</h2>
-            <button
-              type="button"
+            <IconButton
               className="inquire-collapse"
               aria-expanded
-              aria-label="Collapse inquire panel"
+              label="Collapse inquire panel"
               onClick={onToggleCollapsed}
             >
               ›
-            </button>
+            </IconButton>
           </>
         )}
       </div>
@@ -201,9 +199,9 @@ export function InquirePanel({
                   }
                 }}
               />
-              <button type="submit" className="inquire-ask" disabled={inquire.submitting}>
+              <Button type="submit" className="inquire-ask" disabled={inquire.submitting}>
                 Ask
-              </button>
+              </Button>
             </form>
           </div>
         </>

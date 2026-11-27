@@ -1,4 +1,6 @@
+import type { MouseEvent } from "react";
 import type { Folder, PdfEntry } from "../types";
+import { Button, IconButton } from "./Button";
 
 type SidebarProps = {
   folders: Folder[];
@@ -31,16 +33,22 @@ export function Sidebar({
     <aside className="sidebar" id="sidebar" aria-label="Document library">
       <div className="sidebar-head">
         <span>Library</span>
-        <button type="button" id="sidebarCloseBtn" className="sidebar-close-btn" aria-label="Close library" onClick={onClose}>
+        <IconButton id="sidebarCloseBtn" className="sidebar-close-btn" label="Close library" onClick={onClose}>
           ×
-        </button>
-        <button type="button" id="addFolderBtn" title="Add folder" onClick={onAddFolder}>
+        </IconButton>
+        <IconButton id="addFolderBtn" label="Add folder" onClick={onAddFolder}>
           +
-        </button>
+        </IconButton>
       </div>
       <div id="folderList" className="folder-list-root">
         {folders.map((folder) => {
           const folderPdfs = pdfs.filter((pdf) => pdf.folderId === folder.id);
+
+          function handleOnClickDeleteFolder(event: MouseEvent<HTMLButtonElement>) {
+            event.stopPropagation();
+            onDeleteFolder(folder.id);
+          }
+
           return (
             <div className="folder-block" key={folder.id}>
               <div
@@ -49,48 +57,39 @@ export function Sidebar({
               >
                 <span className="folder-name">{folder.name}</span>
                 {folderPdfs.length === 0 && (
-                  <button
-                    type="button"
-                    className="folder-del"
-                    title="Delete empty folder"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onDeleteFolder(folder.id);
-                    }}
-                  >
+                  <IconButton className="folder-del" label="Delete empty folder" onClick={handleOnClickDeleteFolder}>
                     ×
-                  </button>
+                  </IconButton>
                 )}
               </div>
               <ul className="pdf-list">
-                {folderPdfs.map((pdf) => (
-                  <li
-                    key={pdf.id}
-                    className={pdf.id === selectedPdfId ? "selected-pdf" : undefined}
-                    onClick={() => onSelectPdf(pdf.id)}
-                  >
-                    <span className="pdf-title">{pdf.displayName}</span>
-                    <button
-                      type="button"
-                      className="pdf-del"
-                      title="Remove PDF"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        void onDeletePdf(pdf.id);
-                      }}
+                {folderPdfs.map((pdf) => {
+                  function handleOnClickDeletePdf(event: MouseEvent<HTMLButtonElement>) {
+                    event.stopPropagation();
+                    void onDeletePdf(pdf.id);
+                  }
+
+                  return (
+                    <li
+                      key={pdf.id}
+                      className={pdf.id === selectedPdfId ? "selected-pdf" : undefined}
+                      onClick={() => onSelectPdf(pdf.id)}
                     >
-                      ×
-                    </button>
-                  </li>
-                ))}
+                      <span className="pdf-title">{pdf.displayName}</span>
+                      <IconButton className="pdf-del" label="Remove PDF" onClick={handleOnClickDeletePdf}>
+                        ×
+                      </IconButton>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           );
         })}
       </div>
-      <button type="button" id="mobileUploadBtn" className="sidebar-upload-btn" onClick={onUpload}>
+      <Button id="mobileUploadBtn" className="sidebar-upload-btn" onClick={onUpload}>
         + Upload New Document
-      </button>
+      </Button>
       <p className="sidebar-close-hint">Tap outside or X to close</p>
     </aside>
   );

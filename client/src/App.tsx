@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { IconButton } from "./components/Button";
 import { InquireDialog } from "./components/InquireDialog";
 import { InquirePanel } from "./components/InquirePanel";
 import { PdfViewer } from "./components/PdfViewer";
@@ -58,26 +59,24 @@ export function App() {
   return (
     <>
       <header className="mobile-header">
-        <button
-          type="button"
+        <IconButton
           id="sidebarToggle"
           className="sidebar-toggle"
-          aria-label="Open library"
+          label="Open library"
           aria-expanded={reader.sidebarOpen}
           onClick={reader.toggleSidebar}
         >
           <span className="hamburger" aria-hidden="true" />
-        </button>
+        </IconButton>
         <span className="mobile-title">PDF Simplifier</span>
-        <button
-          type="button"
+        <IconButton
           id="mobileNewDocBtn"
           className="mobile-new-doc-btn"
-          aria-label="Upload new document"
+          label="Upload new document"
           onClick={openFilePicker}
         >
           +
-        </button>
+        </IconButton>
       </header>
 
       <div
